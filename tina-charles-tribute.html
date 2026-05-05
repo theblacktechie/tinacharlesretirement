@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It Was All a Dream · Tina Charles · A Career</title>
+<meta name="description" content="A data visualization tribute to the career of Tina Charles, all-time WNBA rebounding leader. Built by Kris E. Smith.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Surfaces */
+  --bg: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-soft: #FAFAFA;
+  --bg-muted: #F5F5F4;
+
+  /* Type */
+  --ink: #1A1A1A;
+  --ink-2: #3D3D3D;
+  --ink-mute: #6B6B6B;
+  --rule-soft: #EAEAEA;
+  --rule-card: #E8E8E5;
+  --gray-context: #B8B5AE;
+  --gray-bar: #D8D4CB;
+
+  /* Verified team palette */
+  --uconn-navy: #000E2F;
+  --uconn-red: #E4002B;
+  --sun-orange: #F05023;
+  --sun-navy: #0A2240;
+  --liberty-seafoam: #86CEBC;
+  --liberty-teal-dark: #1A6B5C;
+  --liberty-black: #000000;
+  --mystics-navy: #0C2340;
+  --mystics-red: #E03A3E;
+  --mercury-purple: #201747;
+  --mercury-orange: #E56020;
+  --storm-green: #2C5234;
+  --dream-red: #C8102E;
+  --dream-blue: #418FDE;
+  --hopey-red: #E2231A;
+  --tribeca-black: #000000;
+
+  /* Default neutral accent (header, footer) */
+  --accent: var(--ink);
+
+  --pad-x: clamp(18px, 4vw, 56px);
+  --max-w: 1080px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* ============== HEADER (neutral) ============== */
+header { padding: 40px 0 24px; text-align: center; }
+.kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.kicker .sep { color: var(--ink-mute); margin: 0 8px; font-weight: 400; }
+h1.headline {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 7.5vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
+.dek {
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 720px;
+  margin: 0 auto 22px;
+  text-wrap: balance;
+}
+.byline {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+  margin-top: 14px;
+}
+.byline strong { color: var(--ink); font-weight: 600; }
+
+/* ============== ACT TAB NAV (per-act color) ============== */
+.acts-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  padding: 14px 0 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.acts-nav .container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.act-tab {
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 14px 12px 16px;
+  text-align: center;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s ease;
+  color: var(--ink-mute);
+}
+.act-tab:hover { color: var(--ink); }
+.act-tab.active { color: var(--ink); }
+.act-tab .act-num {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin-bottom: 4px;
+  color: var(--ink-mute);
+}
+.act-tab .act-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Per-act active states */
+.act-tab[data-act="1"].active { border-bottom-color: var(--uconn-navy); }
+.act-tab[data-act="1"].active .act-num { color: var(--uconn-navy); }
+.act-tab[data-act="2"].active { border-bottom-color: var(--sun-orange); }
+.act-tab[data-act="2"].active .act-num { color: var(--sun-orange); }
+.act-tab[data-act="3"].active { border-bottom-color: var(--hopey-red); }
+.act-tab[data-act="3"].active .act-num { color: var(--hopey-red); }
+
+/* ============== ACT PANELS ============== */
+.act-panel {
+  display: none;
+  padding: 36px 0 28px;
+  animation: fadeIn 0.3s ease;
+}
+.act-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Per-act theming */
+#act-1 { --accent: var(--uconn-navy); }
+#act-2 { --accent: var(--sun-orange); }
+#act-3 { --accent: var(--hopey-red); }
+#act-3.film-active { --accent: var(--tribeca-black); }
+
+.act-intro {
+  max-width: 760px;
+  font-size: clamp(14.5px, 1.4vw, 16px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 0 auto 28px;
+  text-align: center;
+  text-wrap: balance;
+}
+.act-intro b { color: var(--ink); font-weight: 600; }
+
+/* ============== ACT I — FOUNDATION ============== */
+.prelude {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+.prelude-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.prelude-body { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+.prelude-body strong { color: var(--ink); font-weight: 600; }
+
+.uconn-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.uconn-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease;
+  min-height: 220px;
+}
+.uconn-card:hover { transform: translateY(-2px); }
+.uconn-card .yr {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  margin-bottom: 3px;
+}
+.uconn-card .class {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.uconn-card .stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  margin-bottom: 5px;
+}
+.uconn-card .stat-row .lab { color: var(--ink-mute); font-size: 11.5px; font-weight: 500; }
+.uconn-card .stat-row .val { font-weight: 700; }
+.uconn-card .badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--ink-2);
+  padding: 7px 8px;
+  margin-top: auto;
+  text-align: center;
+  line-height: 1.25;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.uconn-card .badge.champ { background: var(--uconn-navy); }
+.uconn-card.champion { box-shadow: inset 0 3px 0 var(--uconn-navy); }
+
+.rookie-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.rookie-card .yr {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sun-orange);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.rookie-card .team {
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.rookie-card .head {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 18px;
+  letter-spacing: -0.015em;
+}
+.rookie-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-soft);
+}
+.rookie-stats .stat .v {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+/* Alternating navy / sun orange across the four stats */
+.rookie-stats .stat:nth-child(1) .v,
+.rookie-stats .stat:nth-child(3) .v { color: var(--uconn-navy); }
+.rookie-stats .stat:nth-child(2) .v,
+.rookie-stats .stat:nth-child(4) .v { color: var(--sun-orange); }
+.rookie-stats .stat .l {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 5px;
+  line-height: 1.3;
+}
+
+/* ============== ACT II — RECORDS ============== */
+.mvp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  border-top: 3px solid var(--sun-orange);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.mvp-card .yr {
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--sun-orange);
+  font-style: italic;
+}
+.mvp-card .mvp-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+.mvp-card .mvp-h {
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.mvp-card .mvp-line {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.records-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 18px 20px 14px;
+}
+.chart-card .ch-h {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+  letter-spacing: -0.01em;
+}
+.chart-card .ch-sub {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.chart-svg { display: block; width: 100%; height: auto; }
+
+/* Franchise strip — verified team colors */
+.franchises {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  margin-bottom: 24px;
+}
+.fran-cell {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 11px 7px 9px;
+  text-align: center;
+  border-top: 3px solid var(--gray-context);
+  transition: transform 0.15s ease;
+}
+.fran-cell:hover { transform: translateY(-2px); }
+.fran-cell .fr-yrs { font-size: 10px; font-weight: 600; color: var(--ink-mute); letter-spacing: 0.05em; }
+.fran-cell .fr-team { font-size: 11.5px; font-weight: 700; color: var(--ink); margin: 3px 0 7px; line-height: 1.15; letter-spacing: -0.005em; }
+.fran-cell .fr-stat { font-size: 16px; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+.fran-cell .fr-l { font-size: 9px; color: var(--ink-mute); letter-spacing: 0.04em; margin-top: 4px; line-height: 1.3; }
+.fran-cell.dnp { background: var(--bg-muted); border-top-color: var(--gray-bar); }
+.fran-cell.dnp .fr-team { color: var(--ink-mute); }
+.fran-cell.sun { border-top-color: var(--sun-orange); }
+.fran-cell.lib { border-top-color: var(--liberty-seafoam); }
+.fran-cell.mys { border-top-color: var(--mystics-navy); }
+.fran-cell.phx { border-top-color: var(--mercury-purple); }
+.fran-cell.atl { border-top-color: var(--dream-red); }
+
+/* The all-time ledger — team-of-origin colors */
+.ledger {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 26px 28px 22px;
+  border-top: 3px solid var(--sun-orange);
+}
+.ledger-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  text-align: center;
+}
+.big-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.big-num { text-align: center; }
+.big-num .v {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+/* Team-of-origin coloring per stat */
+.big-num.rebounds .v { color: var(--sun-orange); }
+.big-num.points .v { color: var(--liberty-teal-dark); }
+.big-num.fgm .v { color: var(--sun-navy); }
+.big-num .l {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: 10px;
+}
+.big-num .rank.rebounds { color: var(--sun-orange); }
+.big-num .rank.points { color: var(--liberty-teal-dark); }
+.big-num .rank.fgm { color: var(--sun-navy); }
+.big-num .sub { font-size: 11.5px; color: var(--ink-mute); margin-top: 4px; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+
+.secondary-records {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 26px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.secondary-records .rec { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted var(--rule-soft); }
+.secondary-records .rec .v { font-weight: 700; color: var(--ink); }
+
+.inversion-quote {
+  background: var(--bg-soft);
+  border: 1px solid var(--rule-card);
+  border-left: 3px solid var(--sun-orange);
+  padding: 16px 22px;
+  margin-top: 20px;
+  font-style: italic;
+  font-size: clamp(15px, 1.7vw, 19px);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  text-align: center;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.inversion-quote .src {
+  display: block;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-top: 10px;
+  white-space: normal;
+}
+
+/* ============== ACT III ============== */
+.inner-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.inner-tab {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  color: var(--ink-mute);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  letter-spacing: -0.005em;
+  transition: color 0.15s, border-color 0.15s;
+}
+.inner-tab:hover { color: var(--ink); }
+.inner-tab[data-tab="hopey"].active { color: var(--hopey-red); border-bottom-color: var(--hopey-red); }
+.inner-tab[data-tab="film"].active { color: var(--tribeca-black); border-bottom-color: var(--tribeca-black); }
+.inner-panel { display: none; }
+.inner-panel.active { display: block; }
+
+/* Hopey's Heart — red */
+.hopey-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+.hopey-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  border-top: 3px solid var(--hopey-red);
+  padding: 22px 24px;
+}
+.hopey-card .est {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--hopey-red);
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.hopey-card .h {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.hopey-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-bottom: 11px; }
+.hopey-card p strong { color: var(--ink); font-weight: 600; }
+
+.hopey-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hopey-stat .num {
+  font-size: clamp(48px, 6vw, 68px);
+  font-weight: 900;
+  color: var(--hopey-red);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.hopey-stat .num-l { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); margin-top: 8px; }
+.hopey-stat .extras { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--rule-soft); font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.hopey-stat .extras div { padding: 3px 0; }
+.hopey-stat .extras strong { color: var(--ink); font-weight: 700; }
+
+/* Filmmaking — Tribeca black */
+.films-head {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  text-align: center;
+  border-top: 3px solid var(--tribeca-black);
+}
+.films-head .num {
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 900;
+  color: var(--tribeca-black);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.films-head .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 8px;
+}
+.films-head .sub {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 8px;
+  font-style: italic;
+}
+.films-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.film-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.film-card .yr {
+  font-size: clamp(36px, 4.5vw, 44px);
+  font-weight: 900;
+  color: var(--tribeca-black);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-style: italic;
+}
+.film-card .role {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin: 6px 0 14px;
+}
+.film-card .title {
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 5px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.film-card .fest {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tribeca-black);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+.film-card .desc {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.film-card .meta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dotted var(--rule-soft);
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  line-height: 1.55;
+}
+.film-card .meta strong { color: var(--ink); font-weight: 600; }
+
+/* Closing block — tighter spacing */
+.closing-block {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-soft);
+  text-align: center;
+}
+.closing-quote {
+  font-style: italic;
+  font-size: clamp(17px, 2.2vw, 22px);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 auto 12px;
+  letter-spacing: -0.01em;
+  max-width: 760px;
+  text-wrap: balance;
+}
+.closing-attr {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ============== FOOTER ============== */
+.site-footer {
+  margin-top: 14px;
+  padding: 16px 0 22px;
+  text-align: center;
+  border-top: 1px solid var(--rule-soft);
+}
+.site-footer .sources {
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  line-height: 1.55;
+}
+.site-footer .built {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  letter-spacing: 0.02em;
+}
+.site-footer .built strong {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 880px) {
+  .records-grid { grid-template-columns: 1fr; gap: 14px; }
+  .franchises { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .hopey-grid { grid-template-columns: 1fr; gap: 12px; }
+  .films-grid { grid-template-columns: 1fr; gap: 12px; }
+  /* Center chart headlines on mobile */
+  .chart-card .ch-h, .chart-card .ch-sub { text-align: center; }
+}
+@media (max-width: 720px) {
+  body { font-size: 14.5px; }
+  .act-tab .act-name { font-size: 13px; }
+  .act-tab .act-num { font-size: 9px; }
+  .act-tab { padding: 12px 6px 14px; }
+  .uconn-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .uconn-card { min-height: auto; }
+  .rookie-stats { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .big-numbers { grid-template-columns: 1fr; gap: 18px; }
+  .secondary-records { grid-template-columns: 1fr; }
+  .mvp-card { grid-template-columns: auto 1fr; gap: 16px; padding: 18px 20px; }
+  .mvp-card .yr { font-size: 50px; }
+  .ledger { padding: 22px 20px 18px; }
+  .inner-tab { padding: 11px 14px; font-size: 13px; }
+  /* Inversion quote — keep on one line by allowing horizontal overflow on tightest screens */
+  .inversion-quote { font-size: clamp(13px, 3.5vw, 17px); padding: 14px 18px; }
+  .closing-block { margin-top: 20px; padding-top: 18px; }
+  .site-footer { margin-top: 10px; padding: 14px 0 20px; }
+}
+@media (max-width: 460px) {
+  .mvp-card { grid-template-columns: 1fr; text-align: center; }
+  .rookie-stats { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container">
+    <div class="kicker">Tina Charles<span class="sep">·</span>A Career<span class="sep">·</span>2010 to 2026</div>
+    <h1 class="headline">It Was All a <em>Dream.</em></h1>
+    <p class="dek">Fifteen years at the professional level. Two NCAA titles. Three Olympic golds. The all-time WNBA leader in rebounds, field goals, and double-doubles. And a quieter ledger few will recount today.</p>
+    <div class="byline">Data Visualization by <strong>Kris E. Smith</strong> · May 5, 2026</div>
+  </div>
+</header>
+
+<!-- ============ TAB NAV ============ -->
+<nav class="acts-nav">
+  <div class="container">
+    <button class="act-tab active" data-act="1">
+      <span class="act-num">Act I</span>
+      <span class="act-name">The Foundation</span>
+    </button>
+    <button class="act-tab" data-act="2">
+      <span class="act-num">Act II</span>
+      <span class="act-name">The Records</span>
+    </button>
+    <button class="act-tab" data-act="3">
+      <span class="act-num">Act III</span>
+      <span class="act-name">The Next Chapter</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ ACT I ============ -->
+<section class="act-panel active" id="act-1">
+  <div class="container">
+    <p class="act-intro">Before Storrs. Before the league. Before a single record fell. The making of Tina Charles started in <b>Queens</b>, on the floor at Christ the King and in the gym with the New York Gazelles. Then four years in Storrs that ended with the Huskies on a 78-game winning streak.</p>
+
+    <div class="prelude">
+      <div class="prelude-tag">Before Storrs</div>
+      <div class="prelude-body">
+        <strong>Christ the King HS</strong> (Middle Village, NY) · 1,750 pts · 1,224 reb · 432 blk in three varsity seasons · 2006 National Player of the Year (USA Today, McDonald's, Gatorade, Parade, WBCA, EA Sports) · Senior year average <strong>26.5 / 14.8 / 5.2 BPG</strong>. <strong>NY Gazelles AAU</strong> the developmental track behind it.
+      </div>
+    </div>
+
+    <div class="uconn-strip">
+      <div class="uconn-card">
+        <div class="yr">2006-07</div>
+        <div class="class">UConn · Freshman</div>
+        <div class="stat-row"><span class="lab">PPG</span><span class="val">12.7</span></div>
+        <div class="stat-row"><span class="lab">RPG</span><span class="val">8.2</span></div>
+        <div class="stat-row"><span class="lab">FG%</span><span class="val">.590</span></div>
+        <div class="badge">Big East ROY</div>
+      </div>
+      <div class="uconn-card">
+        <div class="yr">2007-08</div>
+        <div class="class">UConn · Sophomore</div>
+        <div class="stat-row"><span class="lab">PPG</span><span class="val">14.2</span></div>
+        <div class="stat-row"><span class="lab">RPG</span><span class="val">9.2</span></div>
+        <div class="stat-row"><span class="lab">FG%</span><span class="val">.604</span></div>
+        <div class="badge">All-Big East 1st Team</div>
+      </div>
+      <div class="uconn-card champion">
+        <div class="yr">2008-09</div>
+        <div class="class">UConn · Junior</div>
+        <div class="stat-row"><span class="lab">PPG</span><span class="val">16.5</span></div>
+        <div class="stat-row"><span class="lab">RPG</span><span class="val">8.9</span></div>
+        <div class="stat-row"><span class="lab">FG%</span><span class="val">.620</span></div>
+        <div class="badge champ">NCAA Champ · F4 MOP</div>
+      </div>
+      <div class="uconn-card champion">
+        <div class="yr">2009-10</div>
+        <div class="class">UConn · Senior</div>
+        <div class="stat-row"><span class="lab">PPG</span><span class="val">18.2</span></div>
+        <div class="stat-row"><span class="lab">RPG</span><span class="val">9.5</span></div>
+        <div class="stat-row"><span class="lab">FG%</span><span class="val">.618</span></div>
+        <div class="badge champ">Naismith · Wooden · POY</div>
+      </div>
+    </div>
+
+    <div class="rookie-card">
+      <div class="yr">2010 · WNBA Rookie</div>
+      <div class="team">Connecticut Sun · No. 1 Overall Pick</div>
+      <div class="head">A debut that didn't read like one.</div>
+      <div class="rookie-stats">
+        <div class="stat"><div class="v tnum">15.5</div><div class="l">PPG</div></div>
+        <div class="stat"><div class="v tnum">11.7</div><div class="l">RPG · Led WNBA</div></div>
+        <div class="stat"><div class="v tnum">398</div><div class="l">Reb · Rookie Rec.</div></div>
+        <div class="stat"><div class="v tnum">22</div><div class="l">Dbl-Dbl · Rec.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT II ============ -->
+<section class="act-panel" id="act-2">
+  <div class="container">
+    <p class="act-intro">By age 23 she was the league's MVP. By age 27 she had a scoring title. By 32 she had another. <b>Six franchises</b>, fourteen seasons, three numbers that will outlast every name on every roster around her.</p>
+
+    <div class="mvp-card">
+      <div class="yr tnum">'12</div>
+      <div>
+        <div class="mvp-tag">Season MVP · Connecticut Sun</div>
+        <div class="mvp-h">25 of 41 first-place votes. 18.0 PPG. 10.5 RPG. Third-straight rebounding title.</div>
+        <div class="mvp-line">First WNBA player to reach 1,000 career rebounds in 89 games, beating Yolanda Griffith's record by three.</div>
+      </div>
+    </div>
+
+    <div class="records-grid">
+      <!-- Pace to 1,000 — wider viewBox so labels fit -->
+      <div class="chart-card">
+        <div class="ch-h">Pace to 1,000 rebounds</div>
+        <div class="ch-sub">Games played to reach the milestone. The previous mark held for thirteen years.</div>
+        <svg class="chart-svg" viewBox="0 0 540 180" preserveAspectRatio="xMidYMid meet">
+          <!-- Tina (89 games, Sun orange) -->
+          <text x="125" y="38" text-anchor="end" font-family="Inter" font-size="12" font-weight="600" fill="#1A1A1A">Tina Charles</text>
+          <rect x="135" y="22" width="267" height="32" fill="#F05023"/>
+          <text x="408" y="42" font-family="Inter" font-size="12" font-weight="700" fill="#F05023">89 games</text>
+          <!-- Yolanda (92 games, gray) -->
+          <text x="125" y="86" text-anchor="end" font-family="Inter" font-size="12" font-weight="600" fill="#6B6B6B">Yolanda Griffith</text>
+          <rect x="135" y="70" width="276" height="32" fill="#D8D4CB"/>
+          <text x="417" y="90" font-family="Inter" font-size="12" font-weight="700" fill="#3D3D3D">92 games</text>
+          <!-- Axis -->
+          <line x1="135" y1="120" x2="435" y2="120" stroke="#D0CCC2" stroke-width="1"/>
+          <text x="135" y="138" font-family="Inter" font-size="10" fill="#6B6B6B">0</text>
+          <text x="210" y="138" text-anchor="middle" font-family="Inter" font-size="10" fill="#6B6B6B">25</text>
+          <text x="285" y="138" text-anchor="middle" font-family="Inter" font-size="10" fill="#6B6B6B">50</text>
+          <text x="360" y="138" text-anchor="middle" font-family="Inter" font-size="10" fill="#6B6B6B">75</text>
+          <text x="435" y="138" text-anchor="end" font-family="Inter" font-size="10" fill="#6B6B6B">100</text>
+          <text x="135" y="158" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#6B6B6B">GAMES PLAYED</text>
+        </svg>
+      </div>
+
+      <!-- Liberty Years — Liberty colors (darker teal line, seafoam peak point) -->
+      <div class="chart-card">
+        <div class="ch-h">The Liberty Years · 2014 to 2019</div>
+        <div class="ch-sub">PPG arc through the New York chapter. The 2016 spike: scoring + rebounding double crown.</div>
+        <svg class="chart-svg" viewBox="0 0 480 200" preserveAspectRatio="xMidYMid meet">
+          <line x1="40" y1="56" x2="450" y2="56" stroke="#EAEAEA" stroke-dasharray="2,3"/>
+          <text x="34" y="60" text-anchor="end" font-family="Inter" font-size="10" fill="#9C998F">20</text>
+          <line x1="40" y1="108" x2="450" y2="108" stroke="#EAEAEA" stroke-dasharray="2,3"/>
+          <text x="34" y="112" text-anchor="end" font-family="Inter" font-size="10" fill="#9C998F">10</text>
+          <!-- Line in Liberty dark teal -->
+          <path d="M40,69.5 L122,71.1 L204,48.2 L286,57.6 L368,57.6 L450,72.1" fill="none" stroke="#1A6B5C" stroke-width="2.5"/>
+          <circle cx="40" cy="69.5" r="4" fill="white" stroke="#1A6B5C" stroke-width="2"/>
+          <circle cx="122" cy="71.1" r="4" fill="white" stroke="#1A6B5C" stroke-width="2"/>
+          <!-- Peak point in Liberty seafoam with darker stroke -->
+          <circle cx="204" cy="48.2" r="7" fill="#86CEBC" stroke="#1A6B5C" stroke-width="2.5"/>
+          <circle cx="286" cy="57.6" r="4" fill="white" stroke="#1A6B5C" stroke-width="2"/>
+          <circle cx="368" cy="57.6" r="4" fill="white" stroke="#1A6B5C" stroke-width="2"/>
+          <circle cx="450" cy="72.1" r="4" fill="white" stroke="#1A6B5C" stroke-width="2"/>
+          <text x="204" y="38" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1A6B5C">21.5 PPG · Career High</text>
+          <text x="40" y="180" text-anchor="middle" font-family="Inter" font-size="11" fill="#6B6B6B">2014</text>
+          <text x="122" y="180" text-anchor="middle" font-family="Inter" font-size="11" fill="#6B6B6B">2015</text>
+          <text x="204" y="180" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1A6B5C">2016</text>
+          <text x="286" y="180" text-anchor="middle" font-family="Inter" font-size="11" fill="#6B6B6B">2017</text>
+          <text x="368" y="180" text-anchor="middle" font-family="Inter" font-size="11" fill="#6B6B6B">2018</text>
+          <text x="450" y="180" text-anchor="middle" font-family="Inter" font-size="11" fill="#6B6B6B">2019</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Franchise strip — verified team colors -->
+    <div class="franchises">
+      <div class="fran-cell sun">
+        <div class="fr-yrs">2010-13</div>
+        <div class="fr-team">Connecticut</div>
+        <div class="fr-stat tnum">17.3</div>
+        <div class="fr-l">PPG · 4 yrs</div>
+      </div>
+      <div class="fran-cell lib">
+        <div class="fr-yrs">2014-19</div>
+        <div class="fr-team">New York</div>
+        <div class="fr-stat tnum">18.7</div>
+        <div class="fr-l">PPG · 6 yrs</div>
+      </div>
+      <div class="fran-cell dnp">
+        <div class="fr-yrs">2020</div>
+        <div class="fr-team">Did Not Play</div>
+        <div class="fr-stat">—</div>
+        <div class="fr-l">Medical opt-out</div>
+      </div>
+      <div class="fran-cell mys">
+        <div class="fr-yrs">2021</div>
+        <div class="fr-team">Washington</div>
+        <div class="fr-stat tnum">23.4</div>
+        <div class="fr-l">Scoring title</div>
+      </div>
+      <div class="fran-cell phx">
+        <div class="fr-yrs">2022</div>
+        <div class="fr-team">PHX, SEA</div>
+        <div class="fr-stat tnum">14.8</div>
+        <div class="fr-l">PPG</div>
+      </div>
+      <div class="fran-cell dnp">
+        <div class="fr-yrs">2023</div>
+        <div class="fr-team">Did Not Play</div>
+        <div class="fr-stat">—</div>
+        <div class="fr-l">—</div>
+      </div>
+      <div class="fran-cell atl">
+        <div class="fr-yrs">2024</div>
+        <div class="fr-team">Atlanta</div>
+        <div class="fr-stat tnum">14.9</div>
+        <div class="fr-l">9.6 RPG · HOF</div>
+      </div>
+      <div class="fran-cell sun">
+        <div class="fr-yrs">2025</div>
+        <div class="fr-team">CT (Return)</div>
+        <div class="fr-stat tnum">16.3</div>
+        <div class="fr-l">#1 FGM</div>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-tag">The all-time ledger</div>
+      <div class="big-numbers">
+        <div class="big-num rebounds">
+          <div class="v">4,262</div>
+          <div class="l">Career Rebounds <span class="rank rebounds">· #1 ALL-TIME</span></div>
+          <div class="sub">Record set as a Connecticut Sun.</div>
+        </div>
+        <div class="big-num points">
+          <div class="v">8,396</div>
+          <div class="l">Career Points <span class="rank points">· #2 ALL-TIME</span></div>
+          <div class="sub">Volume built in the New York chapter.</div>
+        </div>
+        <div class="big-num fgm">
+          <div class="v">3,364</div>
+          <div class="l">Field Goals Made <span class="rank fgm">· #1 ALL-TIME</span></div>
+          <div class="sub">Made official with the Sun in 2025.</div>
+        </div>
+      </div>
+      <div class="secondary-records">
+        <div class="rec"><span>Career Double-Doubles</span><span class="v tnum">201 · #1</span></div>
+        <div class="rec"><span>WNBA All-Star Selections</span><span class="v tnum">8×</span></div>
+        <div class="rec"><span>All-WNBA First Team</span><span class="v tnum">5×</span></div>
+        <div class="rec"><span>Olympic Gold Medals</span><span class="v tnum">3×</span></div>
+        <div class="rec"><span>Rebounding Titles</span><span class="v tnum">4× (2010-12, 2016)</span></div>
+        <div class="rec"><span>Scoring Titles</span><span class="v tnum">2× (2016, 2021)</span></div>
+        <div class="rec"><span>FIBA World Cup Gold</span><span class="v tnum">3× (2010, 14, 18)</span></div>
+        <div class="rec"><span>NCAA National Titles</span><span class="v tnum">2× (2009, 2010)</span></div>
+      </div>
+    </div>
+
+    <div class="inversion-quote">
+      "She built the record book. She lifted the league."
+      <span class="src">The Case for Tina Charles · May 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT III ============ -->
+<section class="act-panel" id="act-3">
+  <div class="container">
+    <p class="act-intro">A career on the court is the visible ledger. The other one, the foundation and the films, has been compounding the entire time. Tap between them.</p>
+
+    <div class="inner-tabs">
+      <button class="inner-tab active" data-tab="hopey">Hopey's Heart Foundation</button>
+      <button class="inner-tab" data-tab="film">Filmmaking</button>
+    </div>
+
+    <div class="inner-panel active" id="panel-hopey">
+      <div class="hopey-grid">
+        <div class="hopey-card">
+          <div class="est">Est. 2013 · In Memory of Maureen "Hopey" Vaz</div>
+          <div class="h">Heart health, made portable.</div>
+          <p>Founded after the sudden cardiac death of her aunt, Maureen "Hopey" Vaz. The mission: place automated external defibrillators in schools, gyms, churches, and community centers worldwide.</p>
+          <p><strong>Since 2013</strong>, Charles has donated her full WNBA salary to the foundation. In 2020, she redirected the entire season's pay to the Black Lives Matter movement.</p>
+          <p>Recognized with the <strong>Naismith Memorial Basketball Hall of Fame's Mannie Jackson Human Spirit Award (2018)</strong>. In 2011, underwrote a three-classroom school in Ganali (Mali) serving up to 150 children.</p>
+        </div>
+        <div class="hopey-stat">
+          <div class="num tnum">500+</div>
+          <div class="num-l">AEDs Placed Globally</div>
+          <div class="extras">
+            <div><strong>Helped save a life</strong> (per her retirement letter)</div>
+            <div><strong>13 seasons</strong> of full-salary donations</div>
+            <div><strong>Multi-country</strong> deployment footprint</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inner-panel" id="panel-film">
+      <div class="films-head">
+        <div class="num tnum">2</div>
+        <div class="label">Tribeca Premieres · Director and Producer</div>
+        <div class="sub">She mentored under Spike Lee and Jane Rosenthal. She told two unsung-hero stories.</div>
+      </div>
+      <div class="films-grid">
+        <div class="film-card">
+          <div class="yr tnum">'21</div>
+          <div class="role">Director · Producer</div>
+          <div class="title">Game Changer</div>
+          <div class="fest">Tribeca Festival 2021 · Queen Collective</div>
+          <div class="desc">A short documentary on Tanya DePass, a Chicago gamer pushing for inclusion in the gaming industry. Selected for the Queen Collective with Queen Latifah, P&amp;G, and Tribeca Studios.</div>
+          <div class="meta"><strong>17 min</strong> · Premiered while Charles led the WNBA in scoring at 26.3 PPG and prepared for her third Olympics in Tokyo.</div>
+        </div>
+        <div class="film-card">
+          <div class="yr tnum">'19</div>
+          <div class="role">Director · Producer</div>
+          <div class="title">Charlie's Records</div>
+          <div class="fest">Tribeca Film Festival 2019</div>
+          <div class="desc">Her feature directorial debut, on her father Rawlston Charles, who arrived in Brooklyn from Tobago in 1967 and built a calypso label that bridged Caribbean music and early hip-hop. Slick Rick, Doug E. Fresh, Calypso Rose, Mighty Sparrow.</div>
+          <div class="meta"><strong>115 min</strong> · Sold-out Tribeca premiere with a second screening added the next night.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-block">
+      <div class="closing-quote">"This game gave me everything, and I'll miss it deeply. But like my mom always taught me, don't stop at what you've done, keep going toward what you still see. And I still see so&nbsp;much."</div>
+      <div class="closing-attr">Tina Charles · May 5, 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="sources">Sources: WNBA.com · Basketball-Reference · UConn Athletics · StatMuse · Hopey's Heart Foundation · Tribeca Film Festival · ESPN · The Wooden&nbsp;Award.</div>
+    <div class="built">Built by <strong>Kris Smith</strong> · @theblacktechie</div>
+  </div>
+</footer>
+
+<script>
+// Outer Act tabs
+document.querySelectorAll('.act-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var actNum = btn.getAttribute('data-act');
+    document.querySelectorAll('.act-tab').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.act-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = document.getElementById('act-' + actNum);
+    if (panel) panel.classList.add('active');
+    var navEl = document.querySelector('.acts-nav');
+    if (navEl) {
+      var navY = navEl.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({ top: navY - 8, behavior: 'smooth' });
+    }
+  });
+});
+
+// Inner tabs (Hopey / Filmmaking)
+document.querySelectorAll('.inner-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var tab = btn.getAttribute('data-tab');
+    document.querySelectorAll('.inner-tab').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.inner-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = document.getElementById('panel-' + tab);
+    if (panel) panel.classList.add('active');
+    // Toggle Act III film theme so accent shifts to Tribeca black when filmmaking is open
+    var act3 = document.getElementById('act-3');
+    if (tab === 'film') { act3.classList.add('film-active'); }
+    else { act3.classList.remove('film-active'); }
+  });
+});
+</script>
+
+</body>
+</html>
