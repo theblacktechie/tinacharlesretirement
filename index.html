@@ -42,6 +42,8 @@
   --dream-blue: #418FDE;
   --hopey-red: #E2231A;
   --tribeca-black: #000000;
+  --usa-navy: #002868;
+  --usa-red: #BF0A30;
 
   /* Default neutral accent (header, footer) */
   --accent: var(--ink);
@@ -232,13 +234,13 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
 .uconn-card .stat-row .lab { color: var(--ink-mute); font-size: 11.5px; font-weight: 500; }
 .uconn-card .stat-row .val { font-weight: 700; }
 .uconn-card .badge {
-  font-size: 9.5px;
+  font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: white;
   background: var(--ink-2);
-  padding: 7px 8px;
+  padding: 8px 6px;
   margin-top: auto;
   text-align: center;
   line-height: 1.25;
@@ -246,6 +248,7 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
 }
 .uconn-card .badge.champ { background: var(--uconn-navy); }
 .uconn-card.champion { box-shadow: inset 0 3px 0 var(--uconn-navy); }
@@ -489,6 +492,77 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   white-space: normal;
 }
 
+/* Team USA callout — international career */
+.team-usa {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-card);
+  border-top: 3px solid var(--usa-navy);
+  padding: 22px 28px 20px;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.team-usa .usa-num {
+  font-size: clamp(54px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--usa-navy);
+  font-variant-numeric: tabular-nums;
+}
+.team-usa .usa-num .dash { color: var(--usa-red); margin: 0 2px; }
+.team-usa .usa-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--usa-red);
+  margin-bottom: 8px;
+}
+.team-usa .usa-h {
+  font-size: clamp(15px, 1.6vw, 17px);
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.team-usa .usa-line {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin-bottom: 4px;
+}
+.team-usa .usa-line strong { color: var(--ink); font-weight: 700; }
+.team-usa .usa-extra {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* International clubs one-liner */
+.intl-clubs {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-mute);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+.intl-clubs strong {
+  color: var(--ink-2);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  margin-right: 6px;
+}
+
 /* ============== ACT III ============== */
 .inner-tabs {
   display: flex;
@@ -528,6 +602,7 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   border: 1px solid var(--rule-card);
   border-top: 3px solid var(--hopey-red);
   padding: 22px 24px;
+  text-align: center;
 }
 .hopey-card .est {
   font-size: 11px;
@@ -540,10 +615,16 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
 .hopey-card .h {
   font-size: 16px;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   letter-spacing: -0.01em;
 }
-.hopey-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-bottom: 11px; }
+.hopey-card p {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin-bottom: 11px;
+  text-align: left;
+}
 .hopey-card p strong { color: var(--ink); font-weight: 600; }
 
 .hopey-stat {
@@ -553,6 +634,7 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   display: flex;
   flex-direction: column;
   justify-content: center;
+  text-align: center;
 }
 .hopey-stat .num {
   font-size: clamp(48px, 6vw, 68px);
@@ -562,7 +644,15 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   letter-spacing: -0.04em;
 }
 .hopey-stat .num-l { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); margin-top: 8px; }
-.hopey-stat .extras { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--rule-soft); font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.hopey-stat .extras {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dotted var(--rule-soft);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  text-align: center;
+}
 .hopey-stat .extras div { padding: 3px 0; }
 .hopey-stat .extras strong { color: var(--ink); font-weight: 700; }
 
@@ -607,6 +697,7 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   padding: 22px 24px;
   display: flex;
   flex-direction: column;
+  text-align: center;
 }
 .film-card .yr {
   font-size: clamp(36px, 4.5vw, 44px);
@@ -637,13 +728,14 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   font-weight: 700;
   color: var(--tribeca-black);
   letter-spacing: 0.04em;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .film-card .desc {
   font-size: 13px;
   color: var(--ink-2);
   line-height: 1.6;
   margin-bottom: 14px;
+  text-align: left;
 }
 .film-card .meta {
   margin-top: auto;
@@ -652,6 +744,7 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   font-size: 11.5px;
   color: var(--ink-mute);
   line-height: 1.55;
+  text-align: left;
 }
 .film-card .meta strong { color: var(--ink); font-weight: 600; }
 
@@ -729,6 +822,8 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
   .mvp-card { grid-template-columns: auto 1fr; gap: 16px; padding: 18px 20px; }
   .mvp-card .yr { font-size: 50px; }
   .ledger { padding: 22px 20px 18px; }
+  .team-usa { grid-template-columns: auto 1fr; gap: 16px; padding: 18px 20px; }
+  .team-usa .usa-num { font-size: 56px; }
   .inner-tab { padding: 11px 14px; font-size: 13px; }
   /* Inversion quote — keep on one line by allowing horizontal overflow on tightest screens */
   .inversion-quote { font-size: clamp(13px, 3.5vw, 17px); padding: 14px 18px; }
@@ -737,6 +832,7 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
 }
 @media (max-width: 460px) {
   .mvp-card { grid-template-columns: 1fr; text-align: center; }
+  .team-usa { grid-template-columns: 1fr; text-align: center; }
   .rookie-stats { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
@@ -774,7 +870,7 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
 <!-- ============ ACT I ============ -->
 <section class="act-panel active" id="act-1">
   <div class="container">
-    <p class="act-intro">Before Storrs. Before the league. Before a single record fell. The making of Tina Charles started in <b>Queens</b>, on the floor at Christ the King and in the gym with the New York Gazelles. Then four years in Storrs that ended with the Huskies on a 78-game winning streak.</p>
+    <p class="act-intro">Before Storrs. Before the league. Before a single record fell. The making of Tina Charles started in <b>Queens</b>, on the floor at Christ the King and in the gym with the New York Gazelles. Then four years in Storrs that ended with <b>back-to-back undefeated national championships</b> and a 78-game winning streak.</p>
 
     <div class="prelude">
       <div class="prelude-tag">Before Storrs</div>
@@ -814,13 +910,13 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
         <div class="stat-row"><span class="lab">PPG</span><span class="val">18.2</span></div>
         <div class="stat-row"><span class="lab">RPG</span><span class="val">9.5</span></div>
         <div class="stat-row"><span class="lab">FG%</span><span class="val">.618</span></div>
-        <div class="badge champ">Naismith · Wooden · POY</div>
+        <div class="badge champ">NCAA Champ · Naismith · Wooden</div>
       </div>
     </div>
 
     <div class="rookie-card">
       <div class="yr">2010 · WNBA Rookie</div>
-      <div class="team">Connecticut Sun · No. 1 Overall Pick</div>
+      <div class="team">Connecticut Sun · No. 1 Overall Pick · Unanimous ROY · All-Rookie Team</div>
       <div class="head">A debut that didn't read like one.</div>
       <div class="rookie-stats">
         <div class="stat"><div class="v tnum">15.5</div><div class="l">PPG</div></div>
@@ -975,12 +1071,26 @@ h1.headline em { font-style: italic; color: var(--ink); font-weight: 900; }
         <div class="rec"><span>Career Double-Doubles</span><span class="v tnum">201 · #1</span></div>
         <div class="rec"><span>WNBA All-Star Selections</span><span class="v tnum">8×</span></div>
         <div class="rec"><span>All-WNBA First Team</span><span class="v tnum">5×</span></div>
-        <div class="rec"><span>Olympic Gold Medals</span><span class="v tnum">3×</span></div>
+        <div class="rec"><span>All-WNBA Second Team</span><span class="v tnum">4×</span></div>
+        <div class="rec"><span>All-Defensive Team</span><span class="v tnum">4× (2011, 12, 15, 17)</span></div>
         <div class="rec"><span>Rebounding Titles</span><span class="v tnum">4× (2010-12, 2016)</span></div>
         <div class="rec"><span>Scoring Titles</span><span class="v tnum">2× (2016, 2021)</span></div>
-        <div class="rec"><span>FIBA World Cup Gold</span><span class="v tnum">3× (2010, 14, 18)</span></div>
         <div class="rec"><span>NCAA National Titles</span><span class="v tnum">2× (2009, 2010)</span></div>
       </div>
+    </div>
+
+    <div class="team-usa">
+      <div class="usa-num tnum">92<span class="dash">-</span>8</div>
+      <div>
+        <div class="usa-tag">Team USA · Career Record</div>
+        <div class="usa-h">A 92% win rate over 100 games in a USA jersey.</div>
+        <div class="usa-line"><strong>3× Olympic Gold</strong> (2012, 2016, 2020) · <strong>3× FIBA World Cup Gold</strong> (2010, 2014, 2018) · <strong>AmeriCup Gold</strong></div>
+        <div class="usa-extra">2009 USA Basketball Female Athlete of the Year · 2006 FIBA U18 Americas Gold</div>
+      </div>
+    </div>
+
+    <div class="intl-clubs">
+      <strong>Off-season chapters</strong>Galatasaray · Wisła Can-Pack · Fenerbahçe · Xinjiang Tianshan · Sichuan Whales
     </div>
 
     <div class="inversion-quote">
